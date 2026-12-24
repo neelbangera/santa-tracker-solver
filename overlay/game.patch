@@ -1,0 +1,62 @@
+diff --git a/prod/index.html b/prod/index.html
+index 7ae0be8..41f3647 100644
+--- a/prod/index.html
++++ b/prod/index.html
+@@ -54,7 +54,7 @@
+   <link id="favicon" rel="shortcut icon" href="/images/favicon-96.png" sizes="96x96" />
+ 
+   <!-- Analytics -->
+-  <script async src="https://www.googletagmanager.com/gtag/js"></script>
++  <!-- local clone: Google Analytics script removed -->
+   <script>
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+diff --git a/serve.js b/serve.js
+index b60e7a7..1fd8cdb 100755
+--- a/serve.js
++++ b/serve.js
+@@ -177,7 +177,7 @@ async function serve() {
+   // Listen, copy and announce prod URL.
+   await listen(prodServer, yargs.port);
+   const prodURL = `http://localhost:${yargs.port}`;
+-  const clipboardError = clipboardCopy(prodURL);
++  const clipboardError = process.env.NO_CLIPBOARD ? 'skipped' : clipboardCopy(prodURL);
+   const suffix = clipboardError ? chalk.red('(could not copy to clipboard)') : chalk.dim('(on your clipboard!)');
+   log('Prod', chalk.greenBright(prodURL), suffix);
+ }
+diff --git a/static/entrypoint.js b/static/entrypoint.js
+index 991d8a2..0000914 100644
+--- a/static/entrypoint.js
++++ b/static/entrypoint.js
+@@ -62,7 +62,8 @@ if (!isAndroid()) {
+   cookieNoticeElement.key = 'cookie-ok';
+   cookieNoticeElement.href = 'https://policies.google.com/technologies/cookies';
+   cookieNoticeElement.textContent = _msg`notice_cookies`;
+-  noticesElement.append(cookieNoticeElement);
++  // local clone: no analytics, so no cookie notice
++  // noticesElement.append(cookieNoticeElement);
+ }
+ 
+ const upgradeNoticeElement = document.createElement('santa-notice');
+diff --git a/static/scenes/presentbounce/index.html b/static/scenes/presentbounce/index.html
+index b8137ec..0d9c44f 100644
+--- a/static/scenes/presentbounce/index.html
++++ b/static/scenes/presentbounce/index.html
+@@ -63,6 +63,8 @@
+ <script type="module">
+   import api from '../../src/scene/api.js';
+   import Game from './:closure.js';
++  import {install} from './solutions.js';
++  import solutions from './solutions.json';
+ 
+   api.preload.sounds('pb_load_sounds', 40);
+   api.preload.images(
+@@ -84,6 +86,8 @@
+   });
+ 
+   api.ready(async (data) => {
++    install(game, solutions);
++    window.game = game;
+     game.start(data);
+   });
+ 

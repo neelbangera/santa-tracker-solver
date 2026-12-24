@@ -1,0 +1,20 @@
+{
+  "name": "santa-tracker-solver",
+  "private": true,
+  "description": "Solver and trickshot finder for Present Bounce from Google Santa Tracker",
+  "scripts": {
+    "play": "cd game && NO_CLIPBOARD=1 node serve.js --port 8100 --cache",
+    "search": "nice -n 10 node solver/search.js",
+    "fling": "nice -n 10 node solver/fling.js",
+    "use": "node tools/use.js",
+    "verify": "nice -n 10 node tools/verify.js",
+    "check": "nice -n 10 node tools/check.js",
+    "games": "nice -n 10 node tools/games.js",
+    "check-games": "nice -n 10 node solver/games/check.js && nice -n 10 node tools/spots.js",
+    "record": "nice -n 10 node recordings/record.js"
+  },
+  "devDependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "playwright": "1.66.1"
+  }
+}
