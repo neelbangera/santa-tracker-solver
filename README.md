@@ -50,6 +50,8 @@ npm run play                      # http://localhost:8100/presentbounce.html (or
 npm run games -- penguindash      # or santasearch, codelab, codeboogie, matching
 ```
 
+The game server compiles each game the first time it opens, so a start can take a few minutes. If a runner says a game `did not start`, run it again.
+
 Everything runs in a hidden browser. Add `VIDEO=clip.mp4` to record a run with the game's sound.
 
 <details>
