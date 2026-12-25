@@ -4,7 +4,7 @@
 
 **Six of Google Santa Tracker's games, solved by code and played in the real thing.**
 
-No AI model, no GPU cluster. Search, exact math and a lot of profiling.
+The solvers use no AI models and no GPU cluster: just search, exact math and a lot of profiling.
 
 <img src="docs/media/fling-level8.gif" alt="A present ricocheting off springs and belts, leaving the screen, and dropping into the goal" width="720">
 
@@ -113,6 +113,10 @@ The game doesn't deal fairly: most levels use a few fixed layouts, and its shuff
 | `results/` | What the searches found |
 | `recordings/` | Clips and the Present Bounce recorder |
 | `docs/` | Placement diagrams for solving each level by hand |
+
+## License
+
+The solver code is [MIT](LICENSE). Google's code, art and audio, including what appears in `overlay/game.patch` and the clips, keep their own licenses.
 
 ## Credit
 
